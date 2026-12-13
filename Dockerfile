@@ -1,7 +1,11 @@
 ARG PHP_VERSION=8.2
+FROM node:26 AS node
 FROM php:${PHP_VERSION}-fpm
 
 ENV DEBIAN_FRONTEND=noninteractive
+
+COPY --from=node /usr/local/bin/node /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 
 # System packages + PHP extension build dependencies.
 # PHP < 7.4 images are based on EOL Debian bullseye, whose repos have moved
